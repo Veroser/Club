@@ -1,0 +1,20 @@
+{% extends "club/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<h1>Привет, {{ user.username }}!</h1>
+{% if enrollments %}
+<ul class="events">
+    {% for enrollment in enrollments %}
+    <li>{{ enrollment.event.title }} — {{ enrollment.event.date|date:"d.m.Y" }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Вы пока не записаны на мероприятия</p>
+{% endif %}
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+</form>
+{% endblock %}
